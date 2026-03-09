@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ICOONE | Аппаратный массаж</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --pink-light: #FFCCD3;
+  --pink-deep: #832734;
+  --pink-mid: #BA6A75;
+  --pink-soft: #FEA6A6;
+  --pink-rose: #F9A5B1;
+  --pink-bg: #f8d7dc;
+  --white: #fff;
+  --gray-light: #f5f5f5;
+  --gray: #777;
+  --dark: #1e1e1e;
+  --text: #333;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:#fff;overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 44px;background:transparent;
+}
+.nav-logo-pill{
+  background:rgba(210,210,210,0.5);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:16px;width:52px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,0.5);
+  font-size:1rem;color:#666;cursor:pointer;
+}
+.nav-center{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(225,225,225,0.6);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:50px;padding:6px 8px;
+  border:1px solid rgba(255,255,255,0.6);
+  box-shadow:0 4px 20px rgba(0,0,0,0.07);
+}
+.nav-pill{
+  padding:10px 28px;border-radius:50px;
+  font-family:"Nunito",sans-serif;font-size:0.92rem;font-weight:700;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:background 0.2s,color 0.2s;
+  color:#333;background:transparent;white-space:nowrap;
+}
+.nav-pill:hover{background:rgba(255,255,255,0.9);}
+.nav-pill.active{background:rgba(255,255,255,0.9);color:#222;}
+.nav-lang{
+  background:var(--pink-deep);color:white;
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:0.82rem;cursor:pointer;user-select:none;
+}
+
+/* HERO */
+body{background:#ffffff;}
+#hero{
+  position:relative;
+  margin:14px 14px 0;
+  border-radius:26px;
+  overflow:hidden;
+  height:calc(100vh - 28px);
+  min-height:580px;max-height:820px;
+  display:flex;align-items:flex-end;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  overflow:hidden;
+}
+.hero-bg img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:block;z-index:0;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  z-index:1;
+  background:linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.0) 100%);
+}
+.hero-watermark{
+  position:absolute;top:22px;right:310px;
+  font-size:2.6rem;font-weight:900;color:rgba(255,255,255,0.13);
+  letter-spacing:4px;z-index:1;pointer-events:none;font-style:italic;
+}
+.hero-content{
+  position:relative;z-index:2;
+  width:100%;padding:0 44px 44px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+}
+/* TEXT TOP LEFT — absolutely positioned */
+.hero-text-top{
+  position:absolute;
+  top:100px;left:44px;
+  z-index:2;
+  max-width:740px;
+}
+/* LEFT — only card at bottom */
+.hero-left{flex:1;max-width:540px;}
+.hero-tag-pill{
+  display:inline-block;
+  background:white;
+  color:#F9A5B1;font-size:1.5rem;font-weight:800;
+  padding:8px 20px;border-radius:18px;margin-bottom:10px;
+  letter-spacing:0.3px;
+}
+.hero-title{
+  font-size:4.9rem;font-weight:900;line-height:1.05;
+  color:#832734;margin-bottom:0;
+}
+.hero-brand{
+  display:inline-block;
+  background:white;color:#F9A5B1;
+  font-size:3.8rem;font-weight:900;
+  padding:6px 20px;border-radius:20px;
+  letter-spacing:1px;margin-top:12px;
+}
+/* bottom-left WHITE frosted card */
+.hero-card-bottom{
+  margin-top:32px;
+  background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.95);
+  border-radius:22px;padding:20px 22px;max-width:820px;
+  display:flex;align-items:center;gap:18px;
+  cursor:pointer;transition:transform 0.2s;
+  text-decoration:none;color:var(--dark);
+  position:relative;
+}
+.hero-card-bottom:hover{transform:translateY(-3px);}
+.hero-card-thumb{
+  width:90px;height:72px;border-radius:14px;overflow:hidden;flex-shrink:0;
+}
+.hero-card-thumb img{width:100%;height:100%;object-fit:cover;}
+.hero-card-text h4{font-size:1.1rem;font-weight:800;color:#832734;margin-bottom:6px;}
+.hero-card-text p{font-size:0.90rem;line-height:1.55;color:#555;}
+.hero-arrow-circle{
+  position:absolute;
+  top:14px;right:14px;
+  width:29px;
+  height:29px;
+}
+/* RIGHT — dark crimson/wine frosted card — TALL with vertical image */
+.hero-right{flex-shrink:0;width:300px;align-self:flex-start;margin-top:70px;}
+.hero-right-card{
+  background:rgba(100,18,30,0.68);
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:26px;padding:24px 22px 20px;
+  color:white;position:relative;
+  text-decoration:none;
+  display:block;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.hero-right-card:hover{transform:translateY(-3px);}
+.hero-right-card .rc-arrow{
+  position:absolute;top:18px;right:18px;
+  width:30px;height:29px;border-radius:50%;
+  background:rgba(255,255,255,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;cursor:pointer;color:white;
+}
+.hero-right-card h3{font-size:1.3rem;font-weight:900;margin-bottom:10px;padding-right:36px;}
+.hero-right-card p{font-size:0.82rem;line-height:1.65;opacity:0.88;margin-bottom:20px;}
+/* white box for device image — TALL vertical */
+.hero-right-img{
+  width:100%;height:300px;
+  border-radius:16px;overflow:hidden;
+  background:white;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(200,150,155,0.35);
+}
+.hero-right-img img{width:80%;height:92%;object-fit:contain;}
+
+/* WHAT IS */
+#what{
+  background:#FFCCD3;
+  margin-top: 15px;
+  padding:80px 60px;text-align:center;
+}
+.section-title{font-size:2.9rem;font-weight:900;color:#832734;margin-bottom:28px;}
+.section-title .hl{
+  color:#F9A5B1;background:white;
+  padding:2px 14px;border-radius:10px;display:inline-block;
+}
+.what-text{
+  max-width:800px;margin:0 auto;
+  font-size:1.1rem;line-height:1.85;color:#832734;text-align:left;
+}
+.what-text p{margin-bottom:8px;}
+.what-text strong{color:#832734;}
+
+/* ADVANTAGES */
+#advantages{background:#fff;padding:80px 100px 0;}
+.adv-title{text-align:center;font-size:2.9rem;font-weight:900;color:#832734;margin-bottom:70px;}
+.adv-grid{
+  display:grid;
+  grid-template-columns:1fr 380px 1fr;
+  gap:0 80px;
+  align-items:center;
+  max-width:1240px;
+  margin:0 auto;
+}
+.adv-col{display:flex;flex-direction:column;gap:52px;}
+.adv-item h3{
+  font-size:2.0rem;font-weight:800;color:#F9A5B1;
+  line-height:1.2;margin-bottom:12px;
+}
+.adv-col:first-child .adv-item p{
+  font-size:1.1rem;color:#832734;line-height:1.7;
+  max-width:100%;
+}
+.adv-col:last-child .adv-item p{
+  font-size:1.1rem;color:#832734;line-height:1.7;
+  max-width:100%;
+}
+.adv-center-img{
+  display:flex;align-items:center;justify-content:center;
+  padding:20px 0;
+}
+.adv-center-img img{
+  width:100%;max-width:380px;height:auto;
+  object-fit:contain;
+}
+
+/* GALLERY — pink background, 3 rounded photos */
+#gallery{
+  background:#F9A5B1;
+  padding:44px 60px;
+  display:flex;gap:28px;align-items:center;justify-content:center;
+  margin-top:70px;
+  width:100%;
+  box-sizing:border-box;
+}
+.gal-img{
+  flex:1;height:350px;
+  border-radius:22px;overflow:hidden;
+}
+.gal-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;}
+.gal-img:hover img{transform:scale(1.05);}
+
+/* PROCEDURE */
+#procedure{
+  background:#fff;
+  padding:80px 100px 90px;
+}
+.proc-wrap{
+  display:flex;
+  align-items:center;
+  gap:0;
+  max-width:1240px;
+  margin:0 auto;
+}
+.proc-arr-outside{
+  background:none;border:none;
+  cursor:pointer;padding:0 16px;
+  transition:opacity 0.2s;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.proc-arr-outside img{
+  width:44px;height:44px;
+  object-fit:contain;
+  display:block;
+}
+.proc-arr-outside:hover{opacity:0.65;}
+.proc-video-card{
+  flex-shrink:0;
+  width:420px;height:620px;
+  border-radius:28px;overflow:hidden;
+  position:relative;
+  background:#1a1a1a;
+  box-shadow:0 8px 40px rgba(0,0,0,0.14);
+}
+/* actual <video> element */
+.proc-video-card video{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  cursor:pointer;
+}
+/* custom play button overlay */
+.proc-play-btn{
+  position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  z-index:4;
+  width:80px;height:80px;
+  border-radius:50%;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  padding:0;
+  transition:transform 0.2s, opacity 0.2s;
+  pointer-events:auto;
+}
+.proc-play-btn img{
+  width:100%;height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 4px 16px rgba(0,0,0,0.3));
+}
+.proc-play-btn:hover{transform:translate(-50%,-50%) scale(1.08);}
+.proc-play-btn.hidden{opacity:0;pointer-events:none;}
+.proc-dots-row{
+  position:absolute;z-index:5;
+  bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;
+}
+.proc-dot-el{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,0.5);cursor:pointer;transition:background 0.2s;
+}
+.proc-dot-el.active{background:white;}
+.proc-right{
+  flex:1;
+  padding:0 0 0 20px;
+}
+.proc-title-badge{
+  display:inline-block;
+  background:#F9A5B1;
+  color:white;
+  font-size:2.7rem;font-weight:900;
+  padding:10px 20px;
+  border-radius:18px;
+  margin-bottom:30px;
+  line-height:1.2;
+}
+.proc-desc{
+  font-size:1.1rem;font-weight:700;
+  color:#832734;line-height:1.6;
+  margin-bottom:18px;
+}
+.proc-list{
+  list-style:disc;padding-left:22px;
+  margin-bottom:22px;
+}
+.proc-list li{
+  font-size:1.1rem;color:#BA6A75;
+  line-height:1.7;margin-bottom:5px;
+  font-weight:700;
+}
+.proc-note{
+  font-size:1.1rem;color:#832734;
+  line-height:1.7;margin-bottom:36px;
+  font-weight:700;
+}
+.btn-pk{
+  display:inline-block;
+  background:var(--pink-rose);color:white;
+  padding:16px 44px;border-radius:14px;
+  font-weight:700;font-size:1.05rem;
+  border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  text-decoration:none;transition:background 0.2s;
+}
+.btn-pk:hover{background:var(--pink-mid);}
+
+/* TYPES */
+#types{
+  background:#fff;
+  padding:80px 100px 90px;
+}
+#types .section-title{
+  font-size:2.9rem;font-weight:900;
+  color:#832734;text-align:center;
+  margin-bottom:50px;
+}
+.types-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.type-card{
+  background:#F2F2F2;
+  border-radius:20px;
+  padding:39px 30px 29px;
+  box-shadow:0 2px 16px rgba(0,0,0,0.06);
+  border:1px solid #efefef;
+  display:flex;flex-direction:column;
+  transition:box-shadow 0.2s;
+}
+.type-card:hover{box-shadow:0 8px 30px rgba(0,0,0,0.1);}
+.tc-body{display:flex;flex-direction:column;flex:1;}
+.tc-body h3{
+  font-size:1.8rem;font-weight:800;
+  color:#832734;margin-bottom:12px;line-height:1.3;
+}
+.tc-body p{
+  font-size:1.1rem;color:#BA6A75;
+  line-height:1.65;margin-bottom:22px;flex:1;
+}
+.btn-ol{
+  display:inline-block;
+  background:#F9A5B1;color:white;
+  border:none;
+  padding:10px 26px;border-radius:25px;
+  font-weight:700;font-size:1.1rem;
+  cursor:pointer;transition:background 0.2s;
+  text-decoration:none;font-family:'Nunito',sans-serif;
+  align-self:flex-start;
+}
+.btn-ol:hover{background:#FFCAD2;color:#832734;}
+
+/* PHOTO BANNER before prices */
+#photo-banner{
+  width:100%;height:340px;overflow:hidden;position:relative;
+}
+#photo-banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+
+/* PRICES */
+#prices{
+  background:#FFCCD3;
+  padding:60px 80px 70px;
+  position:relative;overflow:hidden;
+}
+
+#prices .section-title{
+  font-size:2.6rem;font-weight:900;color:#832734;
+  text-align:center;margin-bottom:40px;position:relative;z-index:1;
+  letter-spacing:-0.3px;
+}
+#prices .section-title .hl{
+  color:#F9A5B1;background:white;padding:2px 14px;
+  font-weight:900;
+}
+.prices-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  max-width:800px;
+  margin:0 auto;
+  position:relative;z-index:1;
+}
+.pc-card{
+  background:white;
+  border-radius:22px;
+  padding:26px 28px 28px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  display:flex;flex-direction:column;
+}
+/* Package cards (right column) get pink background */
+.pc-card.pc-package{
+  background:#FEA6A6;
+}
+.pc-tag{
+  display:inline-block;
+  background:#FFCCD3;
+  color:#832734;
+  font-size:0.99rem;font-weight:800;
+  padding:5px 16px;border-radius:30px;
+  margin-bottom:14px;align-self:flex-start;
+  letter-spacing:0.2px;
+}
+.pc-card.pc-package .pc-tag{
+  background:rgba(255,255,255,0.35);
+  color:#832734;
+}
+.pc-dur{
+  font-size:2.4rem;font-weight:900;color:#832734;
+  margin-bottom:6px;line-height:1;
+}
+.pc-card.pc-package .pc-dur{
+  color:#832734;
+}
+.pc-desc{
+  font-size:1.1rem;color:#BA6A75;
+  line-height:1.5;flex:1;padding-bottom:0;margin-bottom:18px;
+  font-weight:800;
+}
+.pc-card.pc-package .pc-desc{
+  color:#BA6A75;
+}
+.pc-economy{
+  font-size:1.2rem;font-weight:800;color:white;
+  margin-bottom:6px;margin-top:auto;
+  text-align:right;
+}
+.pc-card:not(.pc-package) .pc-economy{
+  display:none;
+}
+/* Price pill — only wraps the price amount, right-aligned */
+.pc-price-pill{
+  display:flex;flex-direction:column;align-items:flex-end;
+  margin-top:auto;
+  align-self:flex-end;
+}
+.pc-amt{
+  background:#FFCCD3;
+  border-radius:12px;
+  padding:10px 20px 8px;
+  font-size:2.0rem;font-weight:900;color:#832734;
+  line-height:1;margin-bottom:4px;
+  display:inline-block;
+  font-weight:800;
+}
+.pc-card.pc-package .pc-amt{
+  background:#FFCCD3;
+  color:#832734;
+
+}
+.pc-per{
+  font-size:1.1rem;color:#BA6A75;font-weight:600;
+  text-align:right;padding-right:4px;
+  font-weight:800;
+}
+.pc-card.pc-package .pc-per{
+  color:#BA6A75;
+}
+
+/* CONTACTS */
+#contacts{
+  background:#F4F4F4;
+  padding:70px 100px 80px;
+}
+#contacts .section-title{
+  font-size:2.9rem;font-weight:900;color:#832734;
+  text-align:center;margin-bottom:44px;
+}
+.contacts-wrap{
+  display:flex;
+  background:white;
+  border-radius:24px;
+  overflow:hidden;
+  max-width:900px;
+  margin:0 auto;
+  min-height:480px;
+  box-shadow:0 4px 30px rgba(0,0,0,0.07);
+}
+.ci-card{
+  flex:0 0 450px;
+  padding:50px 44px;
+  display:flex;
+  flex-direction:column;
+}
+.ci-label{
+  font-size:1.4rem;font-weight:800;color:#832734;
+  margin-bottom:4px;
+}
+.ci-value{
+  font-size:1.1rem;color:#BA6A75;font-weight:700;
+  margin-bottom:26px;
+}
+.ci-phone{
+  font-size:2rem;font-weight:900;color:#832734;
+  text-decoration:none;display:block;
+  margin-bottom:5px;line-height:1.1;
+}
+.ci-phone-note{
+  font-size:1rem;color:#BA6A75;
+  margin-bottom:28px;line-height:1.4;
+  font-weight:700;
+}
+.ci-label.sched-label{
+  font-size:1.4rem;font-weight:800;color:#832734;
+  margin-bottom:14px;
+}
+.ci-schedule{
+  display:flex;flex-direction:column;
+  border-radius:16px;overflow:hidden;
+  background:#FFCCD3;
+}
+.ci-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 22px;font-size:0.92rem;
+  border-bottom:2px solid white;
+}
+.ci-row:last-child{border-bottom:none;}
+.ci-day{font-weight:700;color:#BA6A75;}
+.ci-time{font-weight:700;color:#832734;}
+.ci-time.holiday{color:var(--pink-deep);font-weight:900;}
+.map-box{
+  flex:1;
+  min-height:480px;
+}
+.map-box iframe{width:100%;height:100%;border:none;display:block;}
+
+/* FAQ */
+#faq{
+  background:#fff;
+  padding:90px 100px 100px;
+}
+#faq .section-title{
+  font-size:2.9rem;font-weight:900;color:#832734;
+  text-align:center;margin-bottom:16px;
+}
+.faq-subtitle{
+  text-align:center;font-size:1rem;color:#BA6A75;
+  margin-bottom:56px;
+}
+.faq-wrap{
+  max-width:860px;margin:0 auto;
+  display:flex;flex-direction:column;gap:16px;
+}
+.fi{
+  border-radius:20px;overflow:hidden;
+  border:1.5px solid #f0f0f0;
+  background:white;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.fi.open{
+  border-color:var(--pink-light);
+  box-shadow:0 6px 32px rgba(249,165,177,0.18);
+}
+.fq{
+  padding:28px 36px;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;
+  font-weight:800;font-size:1.08rem;color:#832734;
+  transition:background 0.2s;
+  gap:20px;
+}
+.fq:hover{background:#fff7f8;}
+.fi.open .fq{background:#fff7f8;}
+.fi-icon{
+  flex-shrink:0;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--pink-light);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--pink-deep);font-size:1.4rem;font-weight:700;line-height:1;
+  transition:transform 0.3s, background 0.2s;
+}
+.fi.open .fi-icon{
+  transform:rotate(45deg);
+  background:var(--pink-rose);
+  color:white;
+}
+.fa{max-height:0;overflow:hidden;transition:max-height 0.45s ease;}
+.fi.open .fa{max-height:800px;}
+.fa-inner{
+  padding:0 36px 30px;
+  font-size:0.97rem;color:#666;line-height:1.85;
+  border-top:1px solid #f5f5f5;
+  padding-top:20px;
+}
+.fa-inner p{margin-bottom:10px;}
+.fa-inner ul{list-style:none;margin:10px 0 10px 0;}
+.fa-inner ul li{
+  padding:5px 0 5px 22px;position:relative;
+  color:#666;
+}
+.fa-inner ul li::before{
+  content:'•';position:absolute;left:6px;
+  color:var(--pink-rose);font-size:1.1rem;line-height:1.4;
+}
+
+/* FOOTER */
+footer{background:#222;color:#bbb;padding:56px 60px 30px;}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px;}
+.f-logo{font-weight:900;font-size:1.5rem;color:var(--pink-light);letter-spacing:2px;margin-bottom:14px;}
+.f-about{font-size:0.83rem;color:#999;line-height:1.7;margin-bottom:20px;}
+.f-soc{display:flex;gap:10px;}
+.f-s{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,204,211,0.1);border:1px solid rgba(255,204,211,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;text-decoration:none;color:#ccc;transition:background 0.2s,color 0.2s;
+}
+.f-s:hover{background:var(--pink-deep);color:white;}
+.fc h4{font-weight:800;color:white;margin-bottom:18px;font-size:0.93rem;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.fc ul li a{color:#999;text-decoration:none;font-size:0.84rem;transition:color 0.2s;}
+.fc ul li a:hover{color:var(--pink-light);}
+.fb{border-top:1px solid rgba(255,255,255,0.07);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.fb p{font-size:0.8rem;color:#555;}
+.fb-links{display:flex;gap:22px;}
+.fb-links a{color:#555;font-size:0.8rem;text-decoration:none;transition:color 0.2s;}
+.fb-links a:hover{color:var(--pink-light);}
+.app-icon{
+  width: 20px;
+  height: 20px;
+}
+
+.proc-fullscreen-btn{display:none;}
+.proc-mobile-arrows{display:none;}
+
+/* Fullscreen modal — скрыт по умолчанию */
+#vid-modal{
+  display:none;
+  position:fixed;inset:0;z-index:9999;
+  background:black;
+  align-items:center;justify-content:center;
+}
+#vid-modal.open{display:flex;}
+#vid-modal video{width:100%;height:100%;object-fit:contain;}
+#vid-modal-close{
+  position:absolute;top:16px;right:16px;
+  width:40px;height:40px;
+  background:rgba(255,255,255,0.2);
+  border:none;border-radius:50%;
+  color:white;font-size:1.4rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:10000;
+  backdrop-filter:blur(4px);
+}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:0.1s;}.rv.d2{transition-delay:0.2s;}.rv.d3{transition-delay:0.3s;}
+
+/* =============================================
+   TABLET — max 1024px
+   ============================================= */
+@media(max-width:1024px){
+  #advantages{padding:60px 40px 0;}
+  .adv-grid{grid-template-columns:1fr 260px 1fr;gap:0 30px;}
+  #procedure{padding:60px 40px;}
+  #types{padding:60px 40px;}
+  .types-grid{grid-template-columns:repeat(2,1fr);}
+  #prices{padding:50px 40px 60px;}
+  #contacts{padding:60px 40px;}
+  #faq{padding:70px 40px 80px;}
+  footer{padding:50px 40px 26px;}
+  .fg{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;}
+}
+
+/* =============================================
+   MOBILE — max 768px
+   ============================================= */
+@media(max-width:768px){
+
+  /* ── NAV ── */
+  nav{padding:10px 14px;gap:8px;}
+  .nav-logo-pill{width:40px;height:36px;font-size:0.9rem;border-radius:12px;}
+  .nav-center{gap:2px;padding:4px 5px;}
+  .nav-pill{padding:7px 10px;font-size:0.75rem;white-space:nowrap;}
+  .nav-lang{width:36px;height:36px;font-size:0.72rem;flex-shrink:0;}
+
+  /* ── HERO ── */
+  #hero{
+    margin:8px 8px 0;
+    border-radius:20px;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    padding-top:160px;
+    padding-bottom:160px;
+    align-items:center;
+    justify-content:center;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .hero-bg::after{
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,0.55) 0%,
+        rgba(255,255,255,0.0) 30%,
+        rgba(0,0,0,0.0) 50%,
+        rgba(0,0,0,0.5) 100%
+      );
+  }
+  .hero-watermark{display:none;}
+
+  /* Заголовок — по центру */
+  .hero-text-top{
+    position:relative;
+    top:auto; left:auto; right:auto;
+    transform:none;
+    width:100%;
+    max-width:100%;
+    text-align:center;
+    padding:0 20px;
+    z-index:2;
+  }
+  .hero-title{font-size:3.4rem;line-height:1.0;text-align:center;}
+  .hero-tag-pill{font-size:0.88rem;padding:6px 16px;margin-bottom:14px;border-radius:12px;}
+  .hero-title{font-size:3.4rem;line-height:1.0;}
+  .hero-brand{font-size:3.0rem;padding:6px 22px;border-radius:16px;margin-top:12px;}
+
+  /* Белая карточка внизу */
+  .hero-content{
+    position:relative;
+    bottom:auto; left:auto; right:auto;
+    flex-direction:column;
+    align-items:stretch;
+    padding:20px 14px 0;
+    gap:0;
+    margin-top:0;
+    z-index:2;
+  }
+  .hero-left{display:none;}
+  .hero-card-bottom{
+    margin-top:0;
+    padding:12px 36px 12px 12px;
+    gap:10px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.90);
+  }
+  .hero-card-thumb{width:52px;height:44px;border-radius:10px;}
+  .hero-card-text h4{font-size:0.86rem;margin-bottom:3px;}
+  .hero-card-text p{font-size:0.74rem;line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .hero-arrow-circle{width:22px;height:22px;top:10px;right:10px;}
+
+  /* Вишнёвая карточка — скрыть на мобильном */
+  .hero-right{display:none;}
+  /* Белая карточка — скрыть на мобильном */
+  .hero-left{display:none;}
+
+  /* ── WHAT ── */
+  #what{padding:40px 20px 44px;text-align:left;}
+  .section-title{font-size:1.85rem;margin-bottom:20px;}
+  .what-text{font-size:0.97rem;line-height:1.75;}
+
+  /* ── ADVANTAGES ── */
+  #advantages{padding:44px 20px 40px;}  /* нижний отступ перед галереей */
+  .adv-title{font-size:1.85rem;margin-bottom:28px;text-align:left;}
+  .adv-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    align-items:stretch;  /* одинаковая высота */
+  }
+  .adv-center-img{display:none;}
+  .adv-col{display:contents;}
+  .adv-item{
+    background:#fff7f8;
+    border-radius:16px;
+    padding:16px 14px;
+    border:1.5px solid #FFCCD3;
+    display:flex;
+    flex-direction:column;
+    height:100%;           /* растягиваем на всю высоту ячейки */
+  }
+  .adv-item h3{font-size:0.98rem;margin-bottom:8px;color:#F9A5B1;line-height:1.3;}
+  .adv-col:first-child .adv-item p,
+  .adv-col:last-child .adv-item p{font-size:0.82rem;line-height:1.5;color:#832734;flex:1;}
+
+  /* ── GALLERY ── */
+  #gallery{
+    margin-top:0;
+    padding:20px 14px;
+    gap:10px;
+    /* горизонтальный скролл вместо колонки */
+    flex-direction:row;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  #gallery::-webkit-scrollbar{display:none;}
+  .gal-img{
+    flex:0 0 78vw;
+    max-width:300px;
+    height:220px;
+    border-radius:16px;
+    scroll-snap-align:start;
+  }
+
+  /* ── PROCEDURE ── */
+  #procedure{padding:44px 20px 52px;}
+  .proc-wrap{
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+  }
+  .proc-arr-outside{display:none;}
+  /* Горизонтальный прямоугольник ~4:3 */
+  .proc-video-card{
+    width:100%;
+    max-width:100%;
+    height:0;
+    padding-bottom:75%;   /* соотношение 4:3 → ширина чуть меньше длины */
+    position:relative;
+    border-radius:20px;
+    min-height:0;
+    max-height:none;
+  }
+  /* Все дочерние absolute позиционированы внутри padding-box */
+  .proc-video-card > *{position:absolute;}
+  /* Кнопка на весь экран — в правом нижнем углу */
+  .proc-fullscreen-btn{
+    display:flex;
+    align-items:center;justify-content:center;
+    bottom:56px; right:12px;
+    width:36px; height:36px;
+    background:rgba(0,0,0,0.5);
+    border:none; border-radius:8px;
+    cursor:pointer; z-index:6;
+    backdrop-filter:blur(4px);
+  }
+  .proc-fullscreen-btn svg{width:18px;height:18px;fill:white;}
+  .proc-mobile-arrows{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:4px 0 0;
+  }
+  .proc-mobile-arrows button{
+    background:#F9A5B1;border:none;cursor:pointer;
+    width:48px;height:48px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transition:background 0.2s;
+  }
+  .proc-mobile-arrows button:active{background:#BA6A75;}
+  .proc-mobile-arrows button img{width:22px;height:22px;object-fit:contain;filter:brightness(10);}
+  .proc-right{padding:0;width:100%;}
+  .proc-title-badge{
+    font-size:1.55rem;
+    padding:8px 16px;
+    margin-bottom:16px;
+    border-radius:14px;
+    display:block;
+    width:100%;
+    text-align:center;
+  }
+  .proc-desc{font-size:0.97rem;margin-bottom:14px;}
+  .proc-list{margin-bottom:16px;}
+  .proc-list li{font-size:0.95rem;margin-bottom:4px;}
+  .proc-note{font-size:0.95rem;margin-bottom:24px;}
+  .btn-pk{display:block;text-align:center;padding:15px;font-size:1.0rem;border-radius:14px;}
+
+  /* Fullscreen modal */
+  #vid-modal{
+    display:none;
+    position:fixed;inset:0;z-index:9999;
+    background:black;
+    align-items:center;justify-content:center;
+  }
+  #vid-modal.open{display:flex;}
+  #vid-modal video{
+    width:100%;height:100%;
+    object-fit:contain;
+  }
+  #vid-modal-close{
+    position:absolute;top:16px;right:16px;
+    width:40px;height:40px;
+    background:rgba(255,255,255,0.2);
+    border:none;border-radius:50%;
+    color:white;font-size:1.4rem;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:10000;
+    backdrop-filter:blur(4px);
+  }
+
+  /* ── TYPES ── */
+  #types{padding:44px 20px 52px;}
+  #types .section-title{font-size:1.85rem;margin-bottom:24px;text-align:left;}
+  /* Горизонтальный скролл карточек */
+  .types-grid{
+    display:flex;
+    flex-direction:row;
+    gap:12px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    padding-bottom:6px;
+    grid-template-columns:unset;
+    max-width:100%;
+  }
+  .types-grid::-webkit-scrollbar{display:none;}
+  .type-card{
+    flex:0 0 72vw;
+    max-width:280px;
+    scroll-snap-align:start;
+    padding:26px 22px 22px;
+    border-radius:18px;
+  }
+  .tc-body h3{font-size:1.3rem;}
+  .tc-body p{font-size:0.9rem;margin-bottom:16px;}
+  .btn-ol{font-size:0.95rem;padding:9px 22px;}
+
+  /* ── PHOTO BANNER ── */
+  #photo-banner{height:160px;}
+
+  /* ── PRICES ── */
+  #prices{padding:44px 16px 52px;}
+  #prices .section-title{font-size:1.75rem;margin-bottom:24px;}
+  .prices-grid{
+    grid-template-columns:1fr;   /* одна колонка */
+    gap:20px;                     /* больше расстояние */
+    max-width:340px;              /* не на весь экран */
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .pc-card{
+    padding:22px 20px 20px;
+    border-radius:18px;
+  }
+  .pc-tag{font-size:0.78rem;padding:5px 12px;margin-bottom:12px;}
+  .pc-dur{font-size:1.9rem;margin-bottom:6px;}
+  .pc-desc{font-size:0.85rem;margin-bottom:14px;line-height:1.45;}
+  .pc-economy{font-size:0.88rem;margin-bottom:6px;}
+  /* Цена — квадратная плашка, не растянутая */
+  .pc-price-pill{align-self:flex-end;}
+  .pc-amt{
+    font-size:1.6rem;
+    padding:12px 22px;
+    border-radius:14px;
+    margin-bottom:4px;
+    display:inline-block;
+    min-width:140px;
+    text-align:center;
+  }
+  .pc-per{font-size:0.82rem;text-align:right;}
+
+  /* ── CONTACTS ── */
+  #contacts{padding:44px 16px 52px;}
+  #contacts .section-title{font-size:1.85rem;margin-bottom:24px;text-align:left;}
+  .contacts-wrap{
+    flex-direction:column;
+    border-radius:20px;
+    min-height:auto;
+    box-shadow:0 4px 24px rgba(0,0,0,0.08);
+    overflow:hidden;
+  }
+  .ci-card{flex:none;padding:28px 20px;}
+  .ci-label{font-size:1.1rem;}
+  .ci-value{font-size:0.97rem;margin-bottom:20px;}
+  .ci-phone{font-size:1.6rem;}
+  .ci-phone-note{font-size:0.88rem;margin-bottom:22px;}
+  /* Карта — фиксированная высота, полная ширина, правильное скругление */
+  .map-box{
+    min-height:0;
+    height:240px;
+    border-radius:0 0 20px 20px;
+    overflow:hidden;
+    position:relative;
+  }
+  .map-box iframe{
+    width:100%;
+    height:100%;
+    border:none;
+    display:block;
+    pointer-events:auto;
+  }
+
+  /* ── FAQ ── */
+  #faq{padding:44px 16px 56px;}
+  #faq .section-title{font-size:1.85rem;text-align:left;}
+  .faq-subtitle{text-align:left;margin-bottom:28px;font-size:0.9rem;}
+  .fq{padding:18px 16px;font-size:0.93rem;gap:12px;}
+  .fi-icon{width:30px;height:30px;font-size:1.2rem;flex-shrink:0;}
+  .fa-inner{padding:14px 16px 20px;font-size:0.9rem;line-height:1.7;}
+
+  /* ── FOOTER ── */
+  footer{padding:36px 20px 20px;}
+  /* Сетка: лого на всю ширину, потом навигация и контакты рядом */
+  .fg{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 24px;
+    margin-bottom:28px;
+  }
+  .fg > div:first-child{
+    grid-column:1/-1;  /* лого + о нас — на всю ширину */
+  }
+  .f-logo{font-size:1.3rem;margin-bottom:10px;}
+  .f-about{font-size:0.82rem;margin-bottom:14px;line-height:1.6;}
+  .f-soc{gap:8px;}
+  .f-s{width:34px;height:34px;}
+  /* Последний столбец «Процедуры» — скрыть */
+  .fg .fc:last-child{display:none;}
+  .fc h4{font-size:0.9rem;margin-bottom:12px;white-space:nowrap;}
+  .fc ul{gap:7px;}
+  .fc ul li a{font-size:0.82rem;white-space:nowrap;}  /* запретить перенос */
+  .fb{flex-direction:column;align-items:flex-start;gap:8px;padding-top:18px;}
+  .fb p{font-size:0.76rem;}
+  .fb-links{display:flex;flex-wrap:wrap;gap:10px;}
+  .fb-links a{font-size:0.76rem;white-space:nowrap;}
+}
+
+/* =============================================
+   SMALL PHONES — max 390px
+   ============================================= */
+@media(max-width:390px){
+  .nav-pill{padding:6px 7px;font-size:0.68rem;}
+  .hero-title{font-size:2.1rem;}
+  .hero-brand{font-size:1.8rem;}
+  .hero-card-text p{display:none;}/* убираем описание на очень маленьких */
+  .adv-item{padding:14px 12px;}
+  .adv-item h3{font-size:0.95rem;}
+  .prices-grid{grid-template-columns:1fr;}
+  .pc-amt{font-size:1.6rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-pill">☰</div>
+  <div class="nav-center">
+    <a href="#what" class="nav-pill active" data-ru="О ICOONE" data-ro="Despre ICOONE">О ICOONE</a>
+    <a href="#prices" class="nav-pill" data-ru="Цены" data-ro="Prețuri">Цены</a>
+    <a href="#contacts" class="nav-pill" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+  </div>
+  <div class="nav-lang" id="langBtn" onclick="toggleLang()" style="cursor:pointer;">RU</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"><img src="images/img1.png" alt=""/></div>
+  <div class="hero-watermark">icoone</div>
+  <!-- text top-left -->
+  <div class="hero-text-top">
+    <div class="hero-tag-pill" data-ru="Итальянская технология эстетики тела." data-ro="Tehnologie italiană pentru estetica corpului.">Итальянская технология эстетики тела.</div>
+    <h1 class="hero-title">
+      <span data-ru="Аппаратный массаж" data-ro="Masaj aparativ">Аппаратный массаж</span><br>
+      <span class="hero-brand">ICOONE</span>
+    </h1>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <a class="hero-card-bottom" href="#what">
+        <div class="hero-card-thumb">
+          <img src="images/img3.png" alt="ICOONE"/>
+        </div>
+        <div class="hero-card-text">
+          <h4 data-ru="Узнайте о массаже ICOONE" data-ro="Aflați despre masajul ICOONE">Узнайте о массаже ICOONE</h4>
+          <p data-ru="Узнайте об инновационных технологиях, которые лежат в основе аппаратного массажа ICOONE." data-ro="Aflați despre tehnologiile inovatoare care stau la baza masajului aparativ ICOONE.">Узнайте об инновационных технологиях, которые лежат в основе аппаратного массажа ICOONE.</p>
+        </div>
+        <img src="images/icon1.svg" alt="" class="hero-arrow-circle">
+      </a>
+    </div>
+    <div class="hero-right">
+      <a class="hero-right-card" href="#advantages">
+        <img src="images/icon2.svg" alt="" class="rc-arrow">
+        <h3>ICOONE.</h3>
+        <p data-ru="Премиальная методика глубокой стимуляции кожи, мышц и подкожных тканей для безупречного силуэта, тонуса и ощущения полного обновления." data-ro="Metodă premium de stimulare profundă a pielii, mușchilor și țesuturilor subcutanate pentru o siluetă impecabilă, tonus și senzația de reînnoire completă.">Премиальная методика глубокой стимуляции кожи, мышц и подкожных тканей для безупречного силуэта, тонуса и ощущения полного обновления.</p>
+        <div class="hero-right-img">
+          <img src="images/img2.png" alt="ICOONE аппарат"/>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section id="what">
+  <h2 class="section-title rv"><span data-ru="Что такое массаж" data-ro="Ce este masajul">Что такое массаж</span> <span class="hl">ICOONE</span> ?</h2>
+  <div class="what-text rv d1">
+    <p data-ru="ICOONE — это инновационная технология аппаратного массажа, разработанная в Италии." data-ro="ICOONE este o tehnologie inovatoare de masaj aparativ, dezvoltată în Italia.">ICOONE — это инновационная технология аппаратного массажа, разработанная в Италии.</p>
+    <p><strong data-ru="Аппарат использует запатентованные микростимулирующие ролики, которые мягко воздействуют на кожу, мышцы и соединительные ткани." data-ro="Dispozitivul utilizează role microstimulante brevetate, care acționează delicat asupra pielii, mușchilor și țesuturilor conjunctive.">Аппарат использует запатентованные микростимулирующие ролики, которые мягко воздействуют на кожу, мышцы и соединительные ткани.</strong></p>
+    <p data-ru="Технология воздействует глубоко, но деликатно, поэтому подходит даже для чувствительных зон лица и тела." data-ro="Tehnologia acționează profund, dar delicat, astfel încât este potrivită chiar și pentru zonele sensibile ale feței și corpului.">Технология воздействует глубоко, но деликатно, поэтому подходит даже для чувствительных зон лица и тела.</p>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <h2 class="adv-title rv" data-ru="Преимущества ICOONE." data-ro="Avantajele ICOONE.">Преимущества ICOONE.</h2>
+  <div class="adv-grid">
+    <!-- LEFT col -->
+    <div class="adv-col">
+      <div class="adv-item rv d1">
+        <h3><span data-ru="Глубокая" data-ro="Stimulare">Глубокая</span><br><span data-ru="стимуляция тканей" data-ro="profundă a țesuturilor">стимуляция тканей</span></h3>
+        <p data-ru="Микро-ролики одновременно стимулируют тысячи точек кожи, улучшая микроциркуляцию." data-ro="Micro-rolele stimulează simultan mii de puncte ale pielii, îmbunătățind microcirculația.">Микро-ролики одновременно стимулируют тысячи точек кожи, улучшая микроциркуляцию.</p>
+      </div>
+      <div class="adv-item rv d2">
+        <h3><span data-ru="Улучшение" data-ro="Îmbunătățirea">Улучшение</span><br><span data-ru="лимфотока" data-ro="drenajului limfatic">лимфотока</span></h3>
+        <p data-ru="Помогает уменьшить отёки и ускоряет выведение лишней жидкости." data-ro="Ajută la reducerea edemelor și accelerează eliminarea lichidului în exces.">Помогает уменьшить отёки и ускоряет выведение лишней жидкости.</p>
+      </div>
+      <div class="adv-item rv d3">
+        <h3><span data-ru="Моделирование" data-ro="Modelare">Моделирование</span><br><span data-ru="фигуры" data-ro="corporală">фигуры</span></h3>
+        <p data-ru="Процедура способствует уменьшению объёмов и повышению упругости кожи." data-ro="Procedura contribuie la reducerea volumelor și la creșterea elasticității pielii.">Процедура способствует уменьшению объёмов и повышению упругости кожи.</p>
+      </div>
+    </div>
+    <!-- CENTER image -->
+    <div class="adv-center-img rv">
+      <img src="images/img4.png" alt="ICOONE аппарат"/>
+    </div>
+    <!-- RIGHT col -->
+    <div class="adv-col">
+      <div class="adv-item rv d1">
+        <h3><span data-ru="Без боли и" data-ro="Fără durere și">Без боли и</span><br><span data-ru="реабилитации" data-ro="recuperare">реабилитации</span></h3>
+        <p data-ru="Массаж проходит комфортно и не требует восстановления." data-ro="Masajul se desfășoară confortabil și nu necesită recuperare.">Массаж проходит комфортно и не требует восстановления.</p>
+      </div>
+      <div class="adv-item rv d2">
+        <h3><span data-ru="Подходит для" data-ro="Potrivit pentru">Подходит для</span><br><span data-ru="лица и тела" data-ro="față și corp">лица и тела</span></h3>
+        <p data-ru="Аппарат эффективно работает с различными зонами: лицо, живот, ноги, спина." data-ro="Dispozitivul lucrează eficient cu diverse zone: față, abdomen, picioare, spate.">Аппарат эффективно работает с различными зонами: лицо, живот, ноги, спина.</p>
+      </div>
+      <div class="adv-item rv d3">
+        <h3><span data-ru="Естественное" data-ro="Întinerire">Естественное</span><br><span data-ru="омоложение кожи" data-ro="naturală a pielii">омоложение кожи</span></h3>
+        <p data-ru="Активирует процессы обновления и улучшает качество кожи." data-ro="Activează procesele de reînnoire și îmbunătățește calitatea pielii.">Активирует процессы обновления и улучшает качество кожи.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY — full width -->
+<div id="gallery">
+  <div class="gal-img"><img src="images/img6.png" alt="процедура 1"/></div>
+  <div class="gal-img"><img src="images/img7.png" alt="процедура 2"/></div>
+  <div class="gal-img"><img src="images/img8.png" alt="процедура 3"/></div>
+</div>
+
+<!-- PROCEDURE -->
+<div id="procedure">
+  <div class="proc-wrap">
+
+    <!-- LEFT ARROW -->
+    <button class="proc-arr-outside" id="procPrev" onclick="changeV(-1)">
+      <img src="images/icon5.svg" alt="назад"/>
+    </button>
+
+    <!-- VIDEO CARD -->
+    <div class="proc-video-card" id="procCard">
+      <!-- videos rendered by JS -->
+      <div class="proc-dots-row" id="procDots"></div>
+    </div>
+
+    <!-- MOBILE ARROWS (hidden on desktop via CSS) -->
+    <div class="proc-mobile-arrows">
+      <button onclick="changeV(-1)"><img src="images/icon5.svg" alt="назад"/></button>
+      <button onclick="changeV(1)"><img src="images/icon6.svg" alt="вперёд"/></button>
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="proc-arr-outside" id="procNext" onclick="changeV(1)">
+      <img src="images/icon6.svg" alt="вперёд"/>
+    </button>
+
+    <div class="proc-right">
+      <div class="proc-title-badge" data-ru="Как проходит процедура ?" data-ro="Cum decurge procedura ?">Как проходит процедура ?</div>
+      <p class="proc-desc" data-ru="Процедура проходит в комфортной и расслабляющей атмосфере." data-ro="Procedura are loc într-o atmosferă confortabilă și relaxantă.">Процедура проходит в комфортной и расслабляющей атмосфере.</p>
+      <ul class="proc-list">
+        <li data-ru="Специалист определяет зоны воздействия." data-ro="Specialistul determină zonele de acțiune.">Специалист определяет зоны воздействия.</li>
+        <li data-ru="На кожу воздействуют специальные ролики аппарата." data-ro="Rolele speciale ale dispozitivului acționează asupra pielii.">На кожу воздействуют специальные ролики аппарата.</li>
+        <li data-ru="Микростимуляция активирует кровообращение и лимфодренаж." data-ro="Microstimularea activează circulația sanguină și drenajul limfatic.">Микростимуляция активирует кровообращение и лимфодренаж.</li>
+        <li data-ru="Процедура длится примерно 30–60 минут." data-ro="Procedura durează aproximativ 30–60 de minute.">Процедура длится примерно 30–60 минут.</li>
+      </ul>
+      <p class="proc-note" data-ru="Уже после первых сеансов кожа становится более гладкой, а тело — более подтянутым." data-ro="Deja după primele ședințe pielea devine mai netedă, iar corpul — mai tonifiat.">Уже после первых сеансов кожа становится более гладкой, а тело — более подтянутым.</p>
+      <a href="#contacts" class="btn-pk" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- MASSAGE TYPES -->
+<section id="types">
+  <h2 class="section-title rv" data-ru="Виды массажа ICOONE." data-ro="Tipuri de masaj ICOONE.">Виды массажа ICOONE.</h2>
+  <div class="types-grid rv">
+    <div class="type-card">
+      <div class="tc-body">
+        <h3 data-ru="Расслабляющий массаж" data-ro="Masaj relaxant">Расслабляющий массаж</h3>
+        <p data-ru="Снимет напряжение и улучшит общее самочувствие." data-ro="Elimină tensiunea și îmbunătățește starea generală de bine.">Снимет напряжение и улучшит общее самочувствие.</p>
+        <a class="btn-ol" href="#contacts" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="tc-body">
+        <h3 data-ru="Антицеллюлитный массаж" data-ro="Masaj anticelulitic">Антицеллюлитный массаж</h3>
+        <p data-ru="Поможет уменьшить проявления целлюлита и улучшить состояние кожи." data-ro="Ajută la reducerea celulitei și îmbunătățirea aspectului pielii.">Поможет уменьшить проявления целлюлита и улучшить состояние кожи.</p>
+        <a class="btn-ol" href="#contacts" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="tc-body">
+        <h3 data-ru="Моделирующий массаж" data-ro="Masaj modelator">Моделирующий массаж</h3>
+        <p data-ru="Улучшит контуры тела и поможет в борьбе с лишними объёмами." data-ro="Îmbunătățește contururile corpului și ajută în lupta cu volumele în exces.">Улучшит контуры тела и поможет в борьбе с лишними объёмами.</p>
+        <a class="btn-ol" href="#contacts" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="tc-body">
+        <h3 data-ru="Лимфодренажный массаж" data-ro="Masaj limfodrenaj">Лимфодренажный массаж</h3>
+        <p data-ru="Улучшит лимфообращение и поможет уменьшить отёки." data-ro="Îmbunătățește circulația limfatică și ajută la reducerea edemelor.">Улучшит лимфообращение и поможет уменьшить отёки.</p>
+        <a class="btn-ol" href="#contacts" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="tc-body">
+        <h3 data-ru="Реабилитационный массаж" data-ro="Masaj de reabilitare">Реабилитационный массаж</h3>
+        <p data-ru="Поможет в восстановлении после физических нагрузок и травм." data-ro="Ajută la recuperarea după efort fizic și traumatisme.">Поможет в восстановлении после физических нагрузок и травм.</p>
+        <a class="btn-ol" href="#contacts" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+      </div>
+    </div>
+    <div class="type-card">
+      <div class="tc-body">
+        <h3 data-ru="Для улучшения кровообращения" data-ro="Pentru îmbunătățirea circulației">Для улучшения кровообращения</h3>
+        <p data-ru="Стимулирует кровообращение и способствует общему оздоровлению организма." data-ro="Stimulează circulația sanguină și contribuie la sănătatea generală a organismului.">Стимулирует кровообращение и способствует общему оздоровлению организма.</p>
+        <a class="btn-ol" href="#contacts" data-ru="Записаться" data-ro="Programează-te">Записаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO BANNER -->
+<div id="photo-banner">
+  <img src="images/img5.png" alt="ICOONE процедура"/>
+</div>
+
+<!-- PRICES -->
+<section id="prices">
+
+  <h2 class="section-title rv"><span data-ru="Цены на массаж" data-ro="Prețuri pentru masaj">Цены на массаж</span> <span class="hl">ICOONE</span></h2>
+  <div class="prices-grid rv">
+
+    <!-- Разовая 50 мин -->
+    <div class="pc-card">
+      <div class="pc-tag" data-ru="Разовая процедура" data-ro="Procedură unică">Разовая процедура</div>
+      <div class="pc-dur"><span data-ru="50 мин" data-ro="50 min">50 мин</span></div>
+      <div class="pc-desc" data-ru="Полноценный сеанс аппаратного массажа" data-ro="Ședință completă de masaj aparativ">Полноценный сеанс аппаратного массажа</div>
+      <div class="pc-price-pill">
+        <div class="pc-amt">1 100 lei</div>
+        <div class="pc-per" data-ru="за 1 процедуру" data-ro="pentru 1 procedură">за 1 процедуру</div>
+      </div>
+    </div>
+
+    <!-- Пакет 6 × 50 мин -->
+    <div class="pc-card pc-package">
+      <div class="pc-tag" data-ru="Пакет 6 процедур" data-ro="Pachet 6 proceduri">Пакет 6 процедур</div>
+      <div class="pc-dur"><span data-ru="50 мин" data-ro="50 min">50 мин</span></div>
+      <div class="pc-desc" data-ru="Максимальный результат и экономия" data-ro="Rezultat maxim și economie">Максимальный результат и экономия</div>
+      <div class="pc-economy" data-ru="Экономия 400 лей" data-ro="Economie 400 lei">Экономия 400 лей</div>
+      <div class="pc-price-pill">
+        <div class="pc-amt">6 200 lei</div>
+        <div class="pc-per" data-ru="за 6 процедур" data-ro="pentru 6 proceduri">за 6 процедур</div>
+      </div>
+    </div>
+
+    <!-- Разовая 30 мин -->
+    <div class="pc-card">
+      <div class="pc-tag" data-ru="Разовая процедура" data-ro="Procedură unică">Разовая процедура</div>
+      <div class="pc-dur"><span data-ru="30 мин" data-ro="30 min">30 мин</span></div>
+      <div class="pc-desc" data-ru="Экспресс-процедура для поддержания результата" data-ro="Procedură express pentru menținerea rezultatului">Экспресс-процедура для поддержания результата</div>
+      <div class="pc-price-pill">
+        <div class="pc-amt">690 lei</div>
+        <div class="pc-per" data-ru="за 1 процедуру" data-ro="pentru 1 procedură">за 1 процедуру</div>
+      </div>
+    </div>
+
+    <!-- Пакет 6 × 30 мин -->
+    <div class="pc-card pc-package">
+      <div class="pc-tag" data-ru="Пакет 6 процедур" data-ro="Pachet 6 proceduri">Пакет 6 процедур</div>
+      <div class="pc-dur"><span data-ru="30 мин" data-ro="30 min">30 мин</span></div>
+      <div class="pc-desc" data-ru="Курс из 6 экспресс-процедур по 30 минут" data-ro="Curs de 6 proceduri express de câte 30 de minute">Курс из 6 экспресс-процедур по 30 минут</div>
+      <div class="pc-economy" data-ru="Экономия 540 лей" data-ro="Economie 540 lei">Экономия 540 лей</div>
+      <div class="pc-price-pill">
+        <div class="pc-amt">3 600 lei</div>
+        <div class="pc-per" data-ru="за 6 процедур" data-ro="pentru 6 proceduri">за 6 процедур</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <h2 class="section-title rv" data-ru="Контакты" data-ro="Contacte">Контакты</h2>
+  <div class="contacts-wrap rv">
+    <div class="ci-card">
+      <div class="ci-label" data-ru="Адрес" data-ro="Adresă">Адрес</div>
+      <div class="ci-value" data-ru="улица Букурешть 64" data-ro="strada București 64">улица Букурешть 64</div>
+
+      <div class="ci-label" data-ru="Телефон" data-ro="Telefon">Телефон</div>
+      <a href="tel:+37368323861" class="ci-phone">+373 68 323 861</a>
+      <div class="ci-phone-note" data-ru="Ответим на все вопросы и запишем вас" data-ro="Răspundem la toate întrebările și vă programăm">Ответим на все вопросы и<br>запишем вас</div>
+
+      <div class="ci-label sched-label" data-ru="Режим работы" data-ro="Program de lucru">Режим работы</div>
+      <div class="ci-schedule">
+        <div class="ci-row">
+          <span class="ci-day" data-ru="Пн–Пт" data-ro="Lun–Vin">Пн–Пт</span>
+          <span class="ci-time">09:00–20:00</span>
+        </div>
+        <div class="ci-row">
+          <span class="ci-day" data-ru="Суббота" data-ro="Sâmbătă">Суббота</span>
+          <span class="ci-time">10:00–18:00</span>
+        </div>
+        <div class="ci-row">
+          <span class="ci-day" data-ru="Воскресенье" data-ro="Duminică">Воскресенье</span>
+          <span class="ci-time holiday" data-ru="Выходной" data-ro="Zi liberă">Выходной</span>
+        </div>
+      </div>
+    </div>
+    <div class="map-box">
+      <iframe
+        src="https://maps.google.com/maps?q=улица+Букурешть+64,+Кишинёв,+Молдова&t=m&z=16&ie=UTF8&iwloc=&output=embed"
+        title="ICOONE на карте">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="section-title rv" data-ru="Часто задаваемые вопросы" data-ro="Întrebări frecvente">Часто задаваемые вопросы</h2>
+  <p class="faq-subtitle rv" data-ru="Ответы на самые популярные вопросы о процедуре ICOONE" data-ro="Răspunsuri la cele mai frecvente întrebări despre procedura ICOONE">Ответы на самые популярные вопросы о процедуре ICOONE</p>
+  <div class="faq-wrap rv">
+
+    <div class="fi">
+      <div class="fq" onclick="tog(this)">
+        <span data-ru="Какие проблемы помогает решить ICOONE?" data-ro="Ce probleme ajută să rezolve ICOONE?">Какие проблемы помогает решить ICOONE?</span>
+        <span class="fi-icon">+</span>
+      </div>
+      <div class="fa">
+        <div class="fa-inner">
+          <p data-ru="Технология ICOONE стимулирует кожу и подкожные ткани, улучшая кровообращение и лимфоток. Процедура помогает при:" data-ro="Tehnologia ICOONE stimulează pielea și țesuturile subcutanate, îmbunătățind circulația sanguină și limfatică. Procedura ajută la:">Технология ICOONE стимулирует кожу и подкожные ткани, улучшая кровообращение и лимфоток. Процедура помогает при:</p>
+          <ul>
+            <li data-ru="отёчности и задержке жидкости" data-ro="edem și retenție de lichide">отёчности и задержке жидкости</li>
+            <li data-ru="проявлениях целлюлита" data-ro="manifestări de celulită">проявлениях целлюлита</li>
+            <li data-ru="локальных жировых отложениях" data-ro="depozite locale de grăsime">локальных жировых отложениях</li>
+            <li data-ru="снижении упругости кожи" data-ro="scăderea elasticității pielii">снижении упругости кожи</li>
+            <li data-ru="ухудшении качества кожи" data-ro="deteriorarea calității pielii">ухудшении качества кожи</li>
+          </ul>
+          <p data-ru="Процедура активирует естественные процессы восстановления тканей и улучшает общий тонус кожи." data-ro="Procedura activează procesele naturale de refacere a țesuturilor și îmbunătățește tonusul general al pielii.">Процедура активирует естественные процессы восстановления тканей и улучшает общий тонус кожи.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi">
+      <div class="fq" onclick="tog(this)">
+        <span data-ru="Насколько болезненна процедура?" data-ro="Cât de dureroasă este procedura?">Насколько болезненна процедура?</span>
+        <span class="fi-icon">+</span>
+      </div>
+      <div class="fa">
+        <div class="fa-inner">
+          <p data-ru="Процедура ICOONE проходит комфортно и не вызывает боли. Манипула оснащена несколькими микро-роликами, которые мягко воздействуют на кожу и ткани." data-ro="Procedura ICOONE decurge confortabil și nu provoacă durere. Manipula este dotată cu mai multe micro-role care acționează delicat asupra pielii și țesuturilor.">Процедура ICOONE проходит комфортно и не вызывает боли. Манипула оснащена несколькими микро-роликами, которые мягко воздействуют на кожу и ткани.</p>
+          <p data-ru="Благодаря большому количеству программ специалист подберёт режим, который подходит именно вашей чувствительности. Большинство клиентов описывают ощущения как приятный и расслабляющий массаж." data-ro="Datorită numărului mare de programe, specialistul va selecta modul potrivit sensibilității dumneavoastră. Majoritatea clienților descriu senzațiile ca un masaj plăcut și relaxant.">Благодаря большому количеству программ специалист подберёт режим, который подходит именно вашей чувствительности. Большинство клиентов описывают ощущения как приятный и расслабляющий массаж.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi">
+      <div class="fq" onclick="tog(this)">
+        <span data-ru="Виден ли результат после первой процедуры?" data-ro="Se vede rezultatul după prima procedură?">Виден ли результат после первой процедуры?</span>
+        <span class="fi-icon">+</span>
+      </div>
+      <div class="fa">
+        <div class="fa-inner">
+          <p data-ru="Да, в некоторых случаях результат заметен уже после первого сеанса — уменьшается отёчность, кожа становится более гладкой и упругой." data-ro="Da, în unele cazuri rezultatul este vizibil deja după prima ședință — edemul se reduce, pielea devine mai netedă și mai elastică.">Да, в некоторых случаях результат заметен уже после первого сеанса — уменьшается отёчность, кожа становится более гладкой и упругой.</p>
+          <p data-ru="Для выраженного и стойкого результата рекомендуется курс из 8–10 сеансов в зависимости от целей и индивидуальных особенностей организма." data-ro="Pentru un rezultat pronunțat și stabil, se recomandă un curs de 8–10 ședințe, în funcție de obiective și particularitățile individuale ale organismului.">Для выраженного и стойкого результата рекомендуется курс из 8–10 сеансов в зависимости от целей и индивидуальных особенностей организма.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi">
+      <div class="fq" onclick="tog(this)">
+        <span data-ru="Что нужно взять с собой на процедуру?" data-ro="Ce trebuie să aduceți la procedură?">Что нужно взять с собой на процедуру?</span>
+        <span class="fi-icon">+</span>
+      </div>
+      <div class="fa">
+        <div class="fa-inner">
+          <p data-ru="Процедура проводится в специальном тонком костюме для аппаратного массажа. Если у вас есть собственный костюм — возьмите его с собой." data-ro="Procedura se efectuează într-un costum special subțire pentru masaj aparativ. Dacă aveți propriul costum — aduceți-l cu dumneavoastră.">Процедура проводится в специальном тонком костюме для аппаратного массажа. Если у вас есть собственный костюм — возьмите его с собой.</p>
+          <p data-ru="При необходимости костюм можно приобрести в нашем центре перед процедурой." data-ro="Dacă este necesar, costumul poate fi achiziționat în centrul nostru înainte de procedură.">При необходимости костюм можно приобрести в нашем центре перед процедурой.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi">
+      <div class="fq" onclick="tog(this)">
+        <span data-ru="Сколько процедур нужно для результата?" data-ro="Câte proceduri sunt necesare pentru rezultat?">Сколько процедур нужно для результата?</span>
+        <span class="fi-icon">+</span>
+      </div>
+      <div class="fa">
+        <div class="fa-inner">
+          <p data-ru="Рекомендуемый курс — 8–10 процедур. Первые улучшения заметны уже после 2–3 сеансов: кожа становится более упругой, уменьшается отёчность." data-ro="Cursul recomandat este de 8–10 proceduri. Primele îmbunătățiri sunt vizibile deja după 2–3 ședințe: pielea devine mai elastică, edemul se reduce.">Рекомендуемый курс — 8–10 процедур. Первые улучшения заметны уже после 2–3 сеансов: кожа становится более упругой, уменьшается отёчность.</p>
+          <p data-ru="Для поддержания результата рекомендуется проходить 1–2 процедуры в месяц после завершения основного курса." data-ro="Pentru menținerea rezultatului, se recomandă 1–2 proceduri pe lună după finalizarea cursului principal.">Для поддержания результата рекомендуется проходить 1–2 процедуры в месяц после завершения основного курса.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fi">
+      <div class="fq" onclick="tog(this)">
+        <span data-ru="Есть ли противопоказания?" data-ro="Există contraindicații?">Есть ли противопоказания?</span>
+        <span class="fi-icon">+</span>
+      </div>
+      <div class="fa">
+        <div class="fa-inner">
+          <p data-ru="Процедура имеет ряд противопоказаний. Перед началом курса рекомендуем проконсультироваться со специалистом. Основные противопоказания:" data-ro="Procedura are o serie de contraindicații. Înainte de începerea cursului vă recomandăm să consultați un specialist. Principalele contraindicații:">Процедура имеет ряд противопоказаний. Перед началом курса рекомендуем проконсультироваться со специалистом. Основные противопоказания:</p>
+          <ul>
+            <li data-ru="беременность и период лактации" data-ro="sarcina și perioada de alăptare">беременность и период лактации</li>
+            <li data-ru="онкологические заболевания" data-ro="boli oncologice">онкологические заболевания</li>
+            <li data-ru="тромбоз и варикозное расширение вен в зоне воздействия" data-ro="tromboză și varice în zona de acțiune">тромбоз и варикозное расширение вен в зоне воздействия</li>
+            <li data-ru="кожные заболевания в острой фазе" data-ro="boli de piele în faza acută">кожные заболевания в острой фазе</li>
+            <li data-ru="воспалительные процессы" data-ro="procese inflamatorii">воспалительные процессы</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="f-logo">ICOONE</div>
+      <p class="f-about" data-ru="Итальянская технология аппаратного массажа для красоты и здоровья вашего тела. Профессиональный подход к каждому клиенту." data-ro="Tehnologie italiană de masaj aparativ pentru frumusețea și sănătatea corpului dumneavoastră. Abordare profesională pentru fiecare client.">Итальянская технология аппаратного массажа для красоты и здоровья вашего тела. Профессиональный подход к каждому клиенту.</p>
+      <div class="f-soc">
+        <a class="f-s" href="#" title="Instagram"><img src="images/app1.svg" alt="" class="app-icon"></a>
+        <a class="f-s" href="#" title="Facebook"><img src="images/app2.svg" alt="" class="app-icon"></a>
+        <a class="f-s" href="#" title="Telegram"><img src="images/app3.svg" alt="" class="app-icon"></a>
+        <a class="f-s" href="#" title="WhatsApp"><img src="images/app4.svg" alt="" class="app-icon"></a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4 data-ru="Навигация" data-ro="Navigare">Навигация</h4>
+      <ul>
+        <li><a href="#what" data-ru="О ICOONE" data-ro="Despre ICOONE">О ICOONE</a></li>
+        <li><a href="#advantages" data-ru="Преимущества" data-ro="Avantaje">Преимущества</a></li>
+        <li><a href="#procedure" data-ru="Процедура" data-ro="Procedură">Процедура</a></li>
+        <li><a href="#types" data-ru="Виды массажа" data-ro="Tipuri de masaj">Виды массажа</a></li>
+        <li><a href="#prices" data-ru="Цены" data-ro="Prețuri">Цены</a></li>
+        <li><a href="#faq" data-ru="FAQ" data-ro="FAQ">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4 data-ru="Контакты" data-ro="Contacte">Контакты</h4>
+      <ul>
+        <li><a href="#" data-ru="ул. Букурешть 64" data-ro="str. București 64">ул. Букурешть 64</a></li>
+        <li><a href="tel:+37368323861">+373 68 323 861</a></li>
+        <li><a href="#" data-ru="Пн–Пт: 09:00–20:00" data-ro="Lun–Vin: 09:00–20:00">Пн–Пт: 09:00–20:00</a></li>
+        <li><a href="#" data-ru="Суббота: 10:00–19:00" data-ro="Sâmbătă: 10:00–19:00">Суббота: 10:00–19:00</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4 data-ru="Процедуры" data-ro="Proceduri">Процедуры</h4>
+      <ul>
+        <li><a href="#types" data-ru="Расслабляющий" data-ro="Relaxant">Расслабляющий</a></li>
+        <li><a href="#types" data-ru="Антицеллюлитный" data-ro="Anticelulitic">Антицеллюлитный</a></li>
+        <li><a href="#types" data-ru="Моделирующий" data-ro="Modelator">Моделирующий</a></li>
+        <li><a href="#types" data-ru="Лимфодренажный" data-ro="Limfodrenaj">Лимфодренажный</a></li>
+        <li><a href="#types" data-ru="Реабилитационный" data-ro="De reabilitare">Реабилитационный</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <p data-ru="© 2025 ICOONE. Все права защищены." data-ro="© 2025 ICOONE. Toate drepturile rezervate.">© 2025 ICOONE. Все права защищены.</p>
+    <div class="fb-links">
+      <a href="#" data-ru="Политика конфиденциальности" data-ro="Politica de confidențialitate">Политика конфиденциальности</a>
+      <a href="#" data-ru="Пользовательское соглашение" data-ro="Acord de utilizare">Пользовательское соглашение</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FULLSCREEN VIDEO MODAL -->
+<div id="vid-modal">
+  <button id="vid-modal-close" onclick="closeModal()">✕</button>
+  <video id="vid-modal-video" controls playsinline></video>
+</div>
+
+<script>
+// VIDEO CAROUSEL
+const vids = [
+  'videos/video1.mp4',
+  'videos/video2.mp4',
+  'videos/video3.mp4',
+  'videos/video4.mp4'
+];
+let cv = 0;
+let currentVideo = null;
+
+function buildVid() {
+  const card = document.getElementById('procCard');
+  const dotsEl = document.getElementById('procDots');
+
+  // Create video elements for all slides (only active one plays)
+  vids.forEach((src, i) => {
+    const vid = document.createElement('video');
+    vid.src = src;
+    vid.loop = false;
+    vid.muted = false;
+    vid.playsInline = true;
+    vid.preload = 'metadata';
+    vid.style.display = i === 0 ? 'block' : 'none';
+    vid.style.position = 'absolute';
+    vid.style.inset = '0';
+    vid.style.width = '100%';
+    vid.style.height = '100%';
+    vid.style.objectFit = 'cover';
+    vid.style.cursor = 'pointer';
+    vid.dataset.index = i;
+
+    // Click on video toggles play/pause
+    vid.addEventListener('click', () => togglePlay());
+    // When video ends — show play button again
+    vid.addEventListener('ended', () => {
+      document.querySelector('.proc-play-btn').classList.remove('hidden');
+    });
+    // Hide play btn while playing
+    vid.addEventListener('play', () => {
+      document.querySelector('.proc-play-btn').classList.add('hidden');
+    });
+    vid.addEventListener('pause', () => {
+      document.querySelector('.proc-play-btn').classList.remove('hidden');
+    });
+
+    card.insertBefore(vid, dotsEl);
+  });
+
+  // Build dots
+  dotsEl.innerHTML = '';
+  vids.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'proc-dot-el' + (i === 0 ? ' active' : '');
+    d.onclick = () => sv(i);
+    dotsEl.appendChild(d);
+  });
+
+  // Play button
+  const playBtn = document.createElement('button');
+  playBtn.className = 'proc-play-btn';
+  playBtn.innerHTML = '<img src="images/icon4.svg" alt="play"/>';
+  playBtn.onclick = () => togglePlay();
+  card.insertBefore(playBtn, dotsEl);
+
+  // Fullscreen button (mobile only — shown via CSS)
+  const fsBtn = document.createElement('button');
+  fsBtn.className = 'proc-fullscreen-btn';
+  fsBtn.title = 'На весь экран';
+  fsBtn.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3 3h6v2H5v4H3V3zm12 0h6v6h-2V5h-4V3zM3 15h2v4h4v2H3v-6zm16 4h-4v2h6v-6h-2v4z"/>
+  </svg>`;
+  fsBtn.onclick = () => openModal();
+  card.appendChild(fsBtn);
+
+  currentVideo = card.querySelector('video[data-index="0"]');
+}
+
+function togglePlay() {
+  if (!currentVideo) return;
+  if (currentVideo.paused) {
+    currentVideo.play();
+  } else {
+    currentVideo.pause();
+  }
+}
+
+function sv(i) {
+  // Pause current video
+  if (currentVideo) {
+    currentVideo.pause();
+    currentVideo.currentTime = 0;
+    currentVideo.style.display = 'none';
+  }
+
+  cv = (i + vids.length) % vids.length;
+
+  const card = document.getElementById('procCard');
+  currentVideo = card.querySelector(`video[data-index="${cv}"]`);
+  currentVideo.style.display = 'block';
+
+  // Show play button
+  document.querySelector('.proc-play-btn').classList.remove('hidden');
+
+  // Update dots
+  document.querySelectorAll('.proc-dot-el').forEach((d, j) =>
+    d.classList.toggle('active', j === cv)
+  );
+}
+
+function changeV(d) { sv(cv + d); }
+
+function openModal() {
+  if (!currentVideo) return;
+  const modal = document.getElementById('vid-modal');
+  const modalVid = document.getElementById('vid-modal-video');
+  modalVid.src = currentVideo.src;
+  modalVid.currentTime = currentVideo.currentTime;
+  modal.classList.add('open');
+  modalVid.play();
+  // Pause original
+  currentVideo.pause();
+  document.querySelector('.proc-play-btn').classList.remove('hidden');
+  // Lock scroll
+  document.body.style.overflow = 'hidden';
+  // Try native fullscreen on the modal video
+  if (modalVid.requestFullscreen) {
+    modalVid.requestFullscreen().catch(() => {});
+  } else if (modalVid.webkitRequestFullscreen) {
+    modalVid.webkitRequestFullscreen();
+  }
+}
+
+function closeModal() {
+  const modal = document.getElementById('vid-modal');
+  const modalVid = document.getElementById('vid-modal-video');
+  modalVid.pause();
+  modalVid.src = '';
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on fullscreen exit
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) {
+    const modal = document.getElementById('vid-modal');
+    if (modal.classList.contains('open')) closeModal();
+  }
+});
+
+buildVid();
+
+// FAQ
+function tog(el){
+  const fi=el.closest('.fi');
+  const open=fi.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(x=>x.classList.remove('open'));
+  if(!open)fi.classList.add('open');
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// ACTIVE NAV
+const pills=document.querySelectorAll('.nav-pill');
+pills.forEach(p=>p.addEventListener('click',()=>{pills.forEach(x=>x.classList.remove('active'));p.classList.add('active');}));
+
+// LANGUAGE TOGGLE
+let currentLang = 'ru';
+function toggleLang() {
+  currentLang = currentLang === 'ru' ? 'ro' : 'ru';
+  document.getElementById('langBtn').textContent = currentLang === 'ru' ? 'RU' : 'RO';
+
+  document.querySelectorAll('[data-ru][data-ro]').forEach(el => {
+    const val = el.getAttribute('data-' + currentLang);
+    if (val) el.textContent = val;
+  });
+}
+</script>
+</body>
+</html>
